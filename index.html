@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Completo IRPF 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1A3A6B;
+    --blue: #2E5BA8;
+    --blue-light: #D6E4F7;
+    --yellow: #FFC000;
+    --yellow-light: #FFF8E1;
+    --gray: #F7F7F5;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --white: #FFFFFF;
+    --red: #CC3300;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* ── UTILS ── */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: 'DM Serif Display', serif; }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--navy);
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 10px 24px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid #E8E8E8;
+    padding: 72px 24px 64px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.15;
+    color: var(--navy);
+    max-width: 640px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+
+  .hero-book {
+    background: var(--navy);
+    border-radius: 8px;
+    width: 160px;
+    height: 210px;
+    margin: 0 auto 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 8px 8px 0 var(--yellow);
+    position: relative;
+  }
+
+  .hero-book::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 10px;
+    background: var(--blue);
+    border-radius: 8px 0 0 8px;
+  }
+
+  .hero-book-year {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+
+  .hero-book-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.3;
+    padding: 0 16px;
+  }
+
+  .hero-book-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,192,0,0.4);
+  }
+
+  .price-tag {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .price-tag strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── DOR ── */
+  .pain {
+    background: var(--navy);
+    padding: 64px 24px;
+  }
+
+  .pain h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.25;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .pain-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .pain-card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .pain-resolution {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 16px;
+    color: var(--yellow);
+    font-weight: 500;
+    font-style: italic;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  /* ── O QUE INCLUI ── */
+  .includes {
+    background: var(--gray);
+    padding: 72px 24px;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 48px;
+    line-height: 1.25;
+  }
+
+  .includes-list {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .includes-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #E8E8E5;
+  }
+
+  .includes-item:last-child { border-bottom: none; }
+
+  .includes-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .includes-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .includes-text span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── PARA QUEM É ── */
+  .forwhom {
+    background: var(--white);
+    padding: 72px 24px;
+    border-top: 1px solid #E8E8E8;
+  }
+
+  .forwhom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .forwhom-card {
+    border: 1px solid #E8E8E8;
+    border-radius: 8px;
+    padding: 22px;
+    background: var(--white);
+  }
+
+  .forwhom-card .check {
+    width: 24px;
+    height: 24px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .forwhom-card p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .forwhom-not {
+    max-width: 500px;
+    margin: 40px auto 0;
+    background: #FFF4F4;
+    border-left: 3px solid var(--red);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #7A2200;
+    line-height: 1.6;
+  }
+
+  .forwhom-not strong { display: block; margin-bottom: 4px; font-weight: 600; }
+
+  /* ── DEADLINE ── */
+  .deadline {
+    background: var(--yellow-light);
+    border-top: 3px solid var(--yellow);
+    border-bottom: 3px solid var(--yellow);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .deadline-date {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .deadline p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--navy);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .cta-final h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .cta-final p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .cta-final .price-tag {
+    color: rgba(255,255,255,0.5);
+    margin-top: 12px;
+  }
+
+  .cta-final .price-tag strong { color: rgba(255,255,255,0.85); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111827;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.8;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">⏰ Prazo de entrega: 29 de maio de 2026 — não deixe para a última hora</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">IRPF 2026 — Ano-base 2025</div>
+
+    <div class="hero-book" aria-hidden="true">
+      <div class="hero-book-icon">📋</div>
+      <div class="hero-book-year">IRPF 2026</div>
+      <div class="hero-book-title">Manual Completo do Imposto de Renda</div>
+    </div>
+
+    <h1 class="serif">Declare seu IR 2026 <em>sem medo,</em> sem erros e sem contador</h1>
+    <p class="hero-sub">Passo a passo completo com todos os códigos e fichas do programa da Receita Federal — em linguagem simples.</p>
+
+    <div class="cta-block">
+      <a href="https://hotmart.com/seu-link" class="btn-primary">Quero o Manual Agora →</a>
+      <p class="price-tag">Por apenas <strong>R$ 29,00</strong> — acesso imediato em PDF</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section class="pain">
+  <div class="container">
+    <h2 class="serif">Você já se sentiu assim na hora de declarar?</h2>
+    <div class="pain-grid">
+      <div class="pain-card fade-in">
+        <div class="pain-card-icon">😰</div>
+        <p>Abre o programa da Receita, vê dezenas de fichas e trava sem saber por onde começar.</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="pain-card-icon">🤯</div>
+        <p>Não entende o que colocar em cada campo — e fica com medo de errar e cair na malha fina.</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="pain-card-icon">💸</div>
+        <p>Paga contador para uma declaração simples de assalariado, quando poderia fazer sozinho.</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="pain-card-icon">⏳</div>
+        <p>Deixa para a última semana e acaba declarando com pressa — e atrasa na fila da restituição.</p>
+      </div>
+    </div>
+    <p class="pain-resolution">Este manual foi feito exatamente para isso mudar.</p>
+  </div>
+</section>
+
+<!-- O QUE INCLUI -->
+<section class="includes">
+  <div class="container">
+    <p class="section-label">O que está no manual</p>
+    <h2 class="section-title serif">Tudo que você precisa, em um só lugar</h2>
+    <div class="includes-list">
+      <div class="includes-item fade-in">
+        <div class="includes-num">1</div>
+        <div class="includes-text">
+          <strong>Passo a passo do zero ao envio</strong>
+          <span>Do download do programa até a transmissão final — sem pular etapas.</span>
+        </div>
+      </div>
+      <div class="includes-item fade-in">
+        <div class="includes-num">2</div>
+        <div class="includes-text">
+          <strong>Todos os grupos e códigos de Bens e Direitos</strong>
+          <span>Imóveis, veículos, ações, fundos, criptoativos, poupança — cada um com seu código e o que colocar em cada campo.</span>
+        </div>
+      </div>
+      <div class="includes-item fade-in">
+        <div class="includes-num">3</div>
+        <div class="includes-text">
+          <strong>Tabela completa de Pagamentos Efetuados</strong>
+          <span>16 códigos de deduções explicados: saúde, educação, PGBL, pensão, doméstico e mais.</span>
+        </div>
+      </div>
+      <div class="includes-item fade-in">
+        <div class="includes-num">4</div>
+        <div class="includes-text">
+          <strong>Fichas de rendimentos com exemplos práticos</strong>
+          <span>Salário CLT, autônomo, aluguel, FGTS, CDB, Tesouro Direto, dividendos — cada um no lugar certo.</span>
+        </div>
+      </div>
+      <div class="includes-item fade-in">
+        <div class="includes-num">5</div>
+        <div class="includes-text">
+          <strong>Completo x Simplificado — como escolher</strong>
+          <span>Dica prática para descobrir qual modelo vai te dar mais restituição (ou cobrar menos imposto).</span>
+        </div>
+      </div>
+      <div class="includes-item fade-in">
+        <div class="includes-num">6</div>
+        <div class="includes-text">
+          <strong>Novidades do IRPF 2026 + Checklist final</strong>
+          <span>O que mudou neste ano e uma lista de verificação para não esquecer nenhuma ficha antes de enviar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="forwhom">
+  <div class="container">
+    <p class="section-label">Para quem é</p>
+    <h2 class="section-title serif">Este manual é para você se...</h2>
+    <div class="forwhom-grid">
+      <div class="forwhom-card fade-in">
+        <div class="check">✓</div>
+        <p>Você é trabalhador CLT e recebeu o informe de rendimentos mas não sabe o que fazer com ele.</p>
+      </div>
+      <div class="forwhom-card fade-in">
+        <div class="check">✓</div>
+        <p>Você declara todo ano mas ainda fica inseguro se está preenchendo cada ficha corretamente.</p>
+      </div>
+      <div class="forwhom-card fade-in">
+        <div class="check">✓</div>
+        <p>Você quer evitar a malha fina e garantir que vai receber sua restituição o quanto antes.</p>
+      </div>
+      <div class="forwhom-card fade-in">
+        <div class="check">✓</div>
+        <p>Você não quer pagar contador para uma declaração simples — e quer aprender de uma vez por todas.</p>
+      </div>
+    </div>
+    <div class="forwhom-not fade-in">
+      <strong>Este manual não é para você se...</strong>
+      Você tem empresa aberta (CNPJ), atividade rural, ganhos com venda de imóveis ou operações complexas em bolsa. Nesses casos, recomendamos um contador.
+    </div>
+  </div>
+</section>
+
+<!-- DEADLINE -->
+<section class="deadline">
+  <div class="container">
+    <p class="section-label">Atenção ao prazo</p>
+    <p class="deadline-date serif">📅 29 de maio de 2026</p>
+    <p>Quem entrega no início tem <strong>prioridade na fila da restituição</strong>. Não deixe para a última semana — a Receita processa por ordem de chegada.</p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2 class="serif">Declare com tranquilidade ainda hoje</h2>
+    <p>Por menos do que um almoço, você tem o manual completo em PDF com acesso imediato.</p>
+    <div class="cta-block">
+      <a href="https://hotmart.com/seu-link" class="btn-primary">Quero o Manual Agora →</a>
+      <p class="price-tag">Apenas <strong>R$ 29,00</strong> — acesso imediato, PDF para baixar</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    Manual Completo IRPF 2026 — Ano-base 2025<br>
+    Conteúdo educativo. Não substitui orientação de contador para casos complexos.<br>
+    © 2026 — Todos os direitos reservados
+  </p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
